@@ -1,0 +1,23 @@
+# Threat Intel IoC Patterns for Lotus CTI Detection
+# Add one pattern per line. Lines starting with # are ignored.
+# Sources: URLhaus, AlienVault OTX, Sigma/YARA logic, custom feeds
+#
+# C2/Beacon signatures
+cmd\.exe
+powershell.*-enc
+powershell.*-e\s
+eval\(base64
+\.onion
+# Web shell / backdoor patterns
+c99shell|r57shell
+b374k
+WSO\s*\d
+FilesMan
+# Suspicious API/webhook patterns
+pastebin\.com/api
+discord\.com/api/webhooks
+telegram\.org/bot
+hooks\.slack\.com
+# Data exfil patterns
+xsser\.me
+# Adjust or extend with your CTI feed exports
