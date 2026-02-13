@@ -36,6 +36,18 @@ We're developing scripts for famous CVEs, like CVE-2014-2321, CVE-2019-11248, CV
 | OWASP Top 10 Scanner         | :hourglass_flowing_sand: In progress |
 | Recon Script                 | :hourglass_flowing_sand: In progress |
 
+### Cyber Threat Intel (CTI) & Monitoring 📡
+
+| Script | Description |
+|--------|-------------|
+| `cti/ioc_detection.lua` | Scan responses for IoC patterns (C2, malware, web shells). Extend `cti/txt/iocs.txt` with your feeds |
+| `cti/suspicious_user_agent.lua` | Detect scanner/exploit framework UA references in responses |
+| `monitoring/sensitive_data_exposure.lua` | Detect leaked API keys, tokens, private keys, credentials |
+| `monitoring/suspicious_headers.lua` | Missing security headers, version disclosure |
+| `monitoring/error_disclosure.lua` | Stack traces, paths, internal errors in responses |
+
+See [RESOURCES.md](RESOURCES.md) for Lua CTI resources, threat feeds, and Nmap NSE references.
+
 ### Usage 🚀
 
 You can use these scripts as an example or on real targets that you have permission to scan. Please use these scripts responsibly and ethically.
@@ -50,7 +62,9 @@ Once you have Lotus installed, you can simply download the scripts from this rep
 $ lotus scan scriptname.lua -o out.json
 # select all scripts in this directory
 $ lotus scan active/ -o out.json
-
+# CTI & monitoring scripts
+$ lotus scan cti/ -o out.json
+$ lotus scan monitoring/ -o out.json
 ```
 ### Contributing 🤝🏼
 
